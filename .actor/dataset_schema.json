@@ -1,0 +1,94 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.json",
+  "actorSpecification": 1,
+  "title": "Free games multi-store dataset",
+  "description": "Currently free-to-keep games from Epic Games Store, Steam and GOG.",
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "store": {
+        "type": "string",
+        "enum": ["epic", "steam", "gog"]
+      },
+      "title": {
+        "type": "string"
+      },
+      "url": {
+        "type": "string"
+      },
+      "originalPriceUsd": {
+        "type": ["number", "null"]
+      },
+      "discountPercent": {
+        "type": "integer",
+        "const": 100
+      },
+      "freeUntil": {
+        "type": ["string", "null"]
+      },
+      "imageUrl": {
+        "type": ["string", "null"]
+      },
+      "status": {
+        "type": "string",
+        "enum": ["free_now", "upcoming"]
+      }
+    },
+    "required": ["store", "title", "url", "discountPercent", "status"]
+  },
+  "views": {
+    "overview": {
+      "title": "Free games",
+      "transformation": {
+        "fields": [
+          "store",
+          "title",
+          "status",
+          "originalPriceUsd",
+          "discountPercent",
+          "freeUntil",
+          "url",
+          "imageUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "store": {
+            "label": "Store",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "originalPriceUsd": {
+            "label": "Original price (USD)",
+            "format": "number"
+          },
+          "discountPercent": {
+            "label": "Discount %",
+            "format": "number"
+          },
+          "freeUntil": {
+            "label": "Free until",
+            "format": "date"
+          },
+          "url": {
+            "label": "Store page",
+            "format": "link"
+          },
+          "imageUrl": {
+            "label": "Image",
+            "format": "image"
+          }
+        }
+      }
+    }
+  }
+}

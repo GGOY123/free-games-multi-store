@@ -1,0 +1,14 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "Free Games Multi-Store output",
+  "description": "Dataset with one item per currently free (or upcoming, for Epic) game.",
+  "properties": {
+    "dataset": {
+      "title": "Free games dataset",
+      "type": "string",
+      "description": "Dataset containing free game results.",
+      "template": "https://api.apify.com/v2/datasets/{{DATASET_ID}}/items?clean=true"
+    }
+  }
+}

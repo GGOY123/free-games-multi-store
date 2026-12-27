@@ -1,0 +1,8 @@
+node_modules/
+dist/
+storage/
+*.log
+.env
+BRIEF.md
+STATUS.md
+shots/
