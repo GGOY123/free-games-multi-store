@@ -8,7 +8,7 @@
       "title": "Stores",
       "type": "array",
       "description": "Stores to query. Defaults to all three stores.",
-      "editor": "stringList",
+      "editor": "select",
       "items": {
         "type": "string",
         "enum": ["epic", "steam", "gog"]
